@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Shared Music Sync — Prototype</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial; padding: 16px; max-width:900px; margin:auto; }
+    input, button { padding:8px; margin:4px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    #players { margin-top:12px; }
+    #status { margin-top:8px; color: gray; }
+    .controls { margin-top:12px; }
+    .small { font-size: 0.9rem; color:#555; }
+  </style>
+</head>
+<body>
+  <h2>Shared Music Sync (YouTube + Upload)</h2>
+
+  <div class="row">
+    <button id="createRoomBtn">Create Room</button>
+    <input id="roomInput" placeholder="Room code (e.g. ABC123)" />
+    <button id="joinBtn">Join Room</button>
+    <span id="roomLabel" class="small"></span>
+  </div>
+
+  <div id="hostPanel" style="display:none; margin-top:12px;">
+    <h4>Host Controls</h4>
+    <div class="row">
+      <input id="youtubeUrl" placeholder="Paste YouTube URL or ID" style="min-width:300px;" />
+      <button id="setYoutubeBtn">Set YouTube</button>
+    </div>
+    <div class="row">
+      <form id="uploadForm">
+        <input type="file" id="fileInput" accept="audio/*" />
+        <button type="submit">Upload & Set Track</button>
+      </form>
+    </div>
+    <div class="controls row">
+      <button id="playBtn">Play</button>
+      <button id="pauseBtn">Pause</button>
+      <input id="seekInput" type="number" placeholder="seconds" style="width:120px"/>
+      <button id="seekBtn">Seek</button>
+    </div>
+  </div>
+
+  <div id="players">
+    <div id="youtubePlayer" style="display:none;">
+      <div id="yt-placeholder"></div>
+    </div>
+    <div id="filePlayer" style="display:none;">
+      <audio id="audioEl" controls></audio>
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+  <!-- YouTube IFrame API will be loaded by client.js when needed -->
+</body>
+</html>
